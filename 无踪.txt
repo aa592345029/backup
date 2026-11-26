@@ -1,0 +1,39 @@
+| 项 | 值 |
+| --- | --- |
+| 包名 | `can.not.findme` |
+| **SHA1（填这个）** | `61ED377E85D386A8DFEE6B864BD85B0BFAA5AF81` |
+| SHA1 冒号格式 | `61:ED:37:7E:85:D3:86:A8:DF:EE:6B:86:4B:D8:5B:0B:FA:A5:AF:81` |
+| MD5 | `E89B158E4BCF988EBD09EB83F5378E87` |
+| SHA256（仅核对用） | `A40DA80A59D170CAA950CF15C18C454D47A39B26989D8B640ECD745BA71BF5DC` |
+| 证书主体 | `CN=Android, OU=Android, O=Android, L=Mountain View, ST=California, C=US` |
+| 序列号 | `936eacbe07f201df` |
+| 签名算法 | SHA1withRSA，有效期 2008-02-29 → 2035-07-11 |
+
+
+# 1. 直接读 APK 证书
+keytool -printcert -jarfile 无踪_1.7.5_无卡密.apk
+
+# 2. apksigner（Android SDK build-tools）
+apksigner verify --print-certs 无踪_1.7.5_无卡密.apk
+
+# 3. 从 keystore 取（你打算用自己签名时）
+keytool -list -v -keystore [your.keystore] -alias [your_alias]
+# 输出里 "SHA1:" 那一行
+
+
+
+
+自己签名:
+
+| 项 | 值 |
+| --- | --- |
+| 包名 | `can.not.findme` |
+| **SHA1（发布版指纹，填这个）** | `86ED254F9B0B2F19419BB7C15B3CC6D47A475A95` |
+| SHA1 冒号格式 | `86:ED:25:4F:9B:0B:2F:19:41:9B:B7:C1:5B:3C:C6:D4:7A:47:5A:95` |
+| MD5 | `2EE2643513FABDBD6796DBB190536F00` |
+| SHA256 | `FE6E4662C0E8794E0A988567930BD64D917C9085140B6A0978B63CB3B18D098B` |
+| 证书主体 / 颁发者 | `C=CN` / `C=CN` |
+| 序列号 | `2a3d5c89` |
+| 签名算法 | SHA256withRSA |
+| 有效期 | 2025-01-08 → 2050-01-08 |
+| 签名方案 | V1 + V2（原包是 V2，我构建的是 V1+V2+V3，你这次重签掉了 V3） |
